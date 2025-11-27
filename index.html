@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rafael Fernandez</title>
+
+    <!-- Favicon -->
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome for social icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <!-- Style.css -->
+    <link rel="stylesheet" href="css/style.css">
+    
+</head>
+<body data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-offset="100">
+    <!-- Fixed Navbar - Light and Transparent -->
+    <nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+        <div class="container-fluid py-2 px-4">
+            <a class="navbar-brand fw-bold" href="#inicio" style="color: var(--bs-body-color);">
+                [RAFAEL FERNANDEZ]
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#inicio">home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#projeto">projects</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#sobre">about me</a>
+                    </li>
+                    
+                    <!-- Color Switchers -->
+                    <li class="nav-item d-flex align-items-center ms-lg-3">
+                        <div id="color-switcher-container" class="d-flex gap-2">
+                            <!-- 1. Terracota -->
+                            <button class="color-swatch" data-color="#E3735E" style="background-color: #E3735E;" aria-label="Terracotta Theme"></button>
+                            <!-- 2. Olive Green (Active) -->
+                            <button class="color-swatch active" data-color="#808000" style="background-color: #808000;" aria-label="Olive Green Theme"></button>
+                            <!-- 4. Mustard Background Theme (NEW) -->
+                            <button class="color-swatch" data-color="#FFC300" 
+                                onclick="document.body.classList.add('mustard-bg-theme'); switchThemeColor('#E3735E')" 
+                                style="background-color: #FFECB3; border: 2px solid #FFC300;" 
+                                aria-label="Mustard Background Theme (Terracotta Detail)">
+                            </button>
+                        </div>
+                    </li>
+                    
+                    <!-- Dark Mode Toggle -->
+                    <li class="nav-item d-flex align-items-center ms-lg-3">
+                        <button id="darkModeToggle" class="btn btn-link text-decoration-none p-0" aria-label="Toggle Dark Mode">
+                            <i class="fas fa-moon fs-5"></i>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container-fluid p-0">
+
+        <!-- SECTION: HOME - Featured Typography -->
+        <section id="inicio" class="d-flex align-items-center bg-light">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-10 mx-auto">
+                        <h1 class="fw-bolder">
+                            Hello, I'm <span class="text-primary d-inline-block" id="animated-text"></span>
+                            <br>
+                        </h1>
+                        <p class="lead mt-4 mb-5">
+                            I'm a designer focused on translating ideas and projects into clean, elegant and user-centered design.
+                        </p>
+                        <!-- Call-to-action buttons -->
+                        <a class="btn btn-outline-dark btn-lg px-4 me-3 fw-bold" href="#projeto">View Projects</a>
+                        <a class="btn btn-primary btn-lg px-4 fw-bold" href="#sobre">Curriculum Vitae</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: PROJECTS (Index Page) - Clean Grid -->
+        <section id="projeto" class="py-5 bg-white border-top border-bottom" style="border-color: var(--bs-border-color) !important;">
+            <div class="container py-5">
+                <div class="text-start mb-5 pb-3 border-bottom border-light">
+                    <h2 class="display-5 fw-bold text-primary">Selected Projects</h2>
+                    <p class="lead" style="color: #555;">Click on a card to view the complete case study and details below.</p>
+                </div>
+
+                <!-- Project Card Grid -->
+                <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                    
+                    <!-- PROJECT CARD 1 -->
+                    <div class="col">
+                        <div class="card project-card h-100" data-project-id="project1" role="button" tabindex="0">
+                            <!-- Link removed, click handled by JS -->
+                            <img src="projects/thumbnails/project_01.gif" class="card-img-top" style="border-top-left-radius: var(--bs-border-radius); border-top-right-radius: var(--bs-border-radius);" alt="Project 1 GIF">
+                            <div class="card-body">
+                                <h5 class="card-title fw-bold">[Widat 2023]</h5>
+                                <p class="card-text text-muted">Web Design (Figma + HTML/CSS/JS).</p>
+                            </div>
+                            <div class="card-footer border-0 bg-transparent text-end">
+                                <small class="text-primary fw-bold">View Details &rarr;</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PROJECT CARD 2 -->
+                    <div class="col">
+                        <div class="card project-card h-100" data-project-id="project2" role="button" tabindex="0">
+                            <img src="projects/thumbnails/project_02.gif" class="card-img-top" style="border-top-left-radius: var(--bs-border-radius); border-top-right-radius: var(--bs-border-radius);" alt="Project 2 GIF">
+                            <div class="card-body">
+                                <h5 class="card-title fw-bold">[SCEI-CASt]</h5>
+                                <p class="card-text text-muted">Web Design (Figma + HTML/CSS/JS).</p>
+                            </div>
+                            <div class="card-footer border-0 bg-transparent text-end">
+                                <small class="text-primary fw-bold">View Details &rarr;</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PROJECT CARD 3 -->
+                    <div class="col">
+                        <div class="card project-card h-100" data-project-id="project3" role="button" tabindex="0">
+                            <img src="projects/thumbnails/project_03.gif" class="card-img-top" style="border-top-left-radius: var(--bs-border-radius); border-top-right-radius: var(--bs-border-radius);" alt="Project 3 GIF">
+                            <div class="card-body">
+                                <h5 class="card-title fw-bold">[Yogalab]</h5>
+                                <p class="card-text text-muted">Web Design (Figma + HTML/CSS + Wordpress).</p>
+                            </div>
+                            <div class="card-footer border-0 bg-transparent text-end">
+                                <small class="text-primary fw-bold">View Details &rarr;</small>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- PROJECT CARD 4 (New) -->
+                    <div class="col">
+                        <div class="card project-card h-100" data-project-id="project4" role="button" tabindex="0">
+                            <img src="projects/thumbnails/project_04.gif" class="card-img-top" style="border-top-left-radius: var(--bs-border-radius); border-top-right-radius: var(--bs-border-radius);" alt="Project 4 GIF">
+                            <div class="card-body">
+                                <h5 class="card-title fw-bold">[Contas Julgadas Irregulares]</h5>
+                                <p class="card-text text-muted">Web Design (Figma + HTML/CSS/JS).</p>
+                            </div>
+                            <div class="card-footer border-0 bg-transparent text-end">
+                                <small class="text-primary fw-bold">View Details &rarr;</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PROJECT CARD 5 (New) -->
+                    <div class="col">
+                        <div class="card project-card h-100" data-project-id="project5" role="button" tabindex="0">
+                            <img src="projects/thumbnails/project_05.png" class="card-img-top" style="border-top-left-radius: var(--bs-border-radius); border-top-right-radius: var(--bs-border-radius);" alt="Project 5 GIF">
+                            <div class="card-body">
+                                <h5 class="card-title fw-bold">[Compliance do Futuro]</h5>
+                                <p class="card-text text-muted">Web Design (Figma + HTML/CSS + Wordpress).</p>
+                            </div>
+                            <div class="card-footer border-0 bg-transparent text-end">
+                                <small class="text-primary fw-bold">View Details &rarr;</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PROJECT CARD 6 (New) -->
+                    <div class="col">
+                        <div class="card project-card h-100" data-project-id="project6" role="button" tabindex="0">
+                            <img src="projects/thumbnails/project_06.png" class="card-img-top" style="border-top-left-radius: var(--bs-border-radius); border-top-right-radius: var(--bs-border-radius);" alt="Project 6 GIF">
+                            <div class="card-body">
+                                <h5 class="card-title fw-bold">[Fiscobras 2025]</h5>
+                                <p class="card-text text-muted">Publication layout (Illustrator + Photoshop + Indesign).</p>
+                            </div>
+                            <div class="card-footer border-0 bg-transparent text-end">
+                                <small class="text-primary fw-bold">View Details &rarr;</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- NEW: Project Detail Container (Collapses and expands here) -->
+                <div class="row mt-5">
+                    <div class="col-12">
+                        <div class="collapse p-5" id="project-detail-container">
+                            <div id="project-detail-content">
+                                <!-- Detailed content (gallery, text, buttons) will be injected here. -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION: ABOUT ME (Timeline and Skills) -->
+        <section id="sobre" class="py-5 bg-light">
+            <div class="container py-5">
+                <div class="text-start mb-5 pb-3 border-bottom border-light">
+                    <h2 class="display-5 fw-bold text-primary">My Journey</h2>
+                    <p class="lead" style="color: #555;">Experience, education, and skills.</p>
+                </div>
+
+                <!-- NEW: Profile Photo and Short Intro -->
+                <div class="row mb-5">
+                    <div class="col-lg-10 mx-auto d-flex flex-column flex-md-row align-items-center">
+                        <!-- Use a placeholder.co link com a cor primária para o border-radius -->
+                        <img src="img/profile.jpg" class="profile-photo mb-4 mb-md-0 me-md-4" alt="Rafael Fernandez Profile Picture">
+                        <div>
+                            <h3 class="fw-bold mb-2">Rafael's Story</h3>
+                            <p class="text-muted">
+                                I'm a 37-year-old Brazilian designer living in Brasília, the capital of Brazil. My career journey is rooted in a deep understanding of visual communication and user experience. Starting with a technical background in Computer Science, I transitioned into Industrial Design, focusing on how people interact with digital and physical products. This unique combination allows me to bridge the gap between aesthetic and functional architecture.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <!-- END NEW: Profile Photo and Short Intro -->
+
+                <!-- Timeline: Professional Experience -->
+                <div class="row">
+                    <div class="col-lg-10 mx-auto">
+                        <h3 class="fw-bold mb-4">Professional Experience</h3>
+                        <ul class="timeline">
+                            <li>
+                                <div class="timeline-icon"></div>
+                                <div class="timeline-content">
+                                    <h4 class="fw-bold">Art Director</h4>
+                                    <span class="text-muted">Federal Court of Accounts (TCU) - Brazil | <span class="text-primary">2017 - Present</span></span>
+                                    <ul class="mt-2 text-muted">
+                                        <li>Direct design projects focused on establishing communication relations between the governmental public sphere and the citizen.</li>
+                                        <li>Design, coordinate, and create institutional websites for the Federal Court of Accounts.</li>
+                                        <li>Coordinate and assist senior, mid-level, and intern designers with projects related to the TCU's operations.</li>
+                                    </ul>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="timeline-icon"></div>
+                                <div class="timeline-content">
+                                    <h4 class="fw-bold">Research Assistant</h4>
+                                    <span class="text-muted">Brazilian Institute of Information in Science and Technology (Ibict) - Brazil | <span class="text-primary">2017 - Present</span></span>
+                                    <ul class="mt-2 text-muted">
+                                        <li>Promote open-source software for cataloging, storing, and organizing documents and data in public institutions through books and events.</li>
+                                        <li>Customize, create, and adapt software layout with a focus on the end-user.</li>                                        
+                                        <li>Write technical documentation to help other designers customize the software used in the project.</li>
+                                        <li>Create manuals and catalogs.</li>
+                                    </ul>
+                                </div>
+                            </li>
+                        </ul>
+
+                        <!-- Timeline: Education and Training -->
+                        <h3 class="fw-bold mb-4 mt-5">Education and Training</h3>
+                        <ul class="timeline">
+                            <li>
+                                <div class="timeline-icon"></div>
+                                <div class="timeline-content">
+                                    <h4 class="fw-bold">Bachelor's Degree in Industrial Design</h4>
+                                    <span class="text-muted">University of Brasilia - Brazil (UnB) | <span class="text-primary">2011 - 2015</span></span>
+                                    <p class="text-muted mt-2">Degree in design focused on visual programming, covering graphic and digital products.</p>
+                                </div>
+                            </li>
+                            <!-- UPDATED: Education Card 2 (Service Innovation Course) -->
+                            <li>
+                                <div class="timeline-icon"></div>
+                                <div class="timeline-content">
+                                    <h4 class="fw-bold">Service Innovation Journey </h4>
+                                    <span class="text-muted">Service Innovation School (EISE) - Brazil | <span class="text-primary">2014</span></span>
+                                    <p class="text-muted mt-2">268-hour course covering topics such as service design, storytelling, gamification, brand, strategy, and research.</p>
+                                </div>
+                            </li>
+                            <!-- Education Card 3 -->
+                            <li>
+                                <div class="timeline-icon"></div>
+                                <div class="timeline-content">
+                                    <h4 class="fw-bold">Computer Science</h4>
+                                    <span class="text-muted">University of Brasilia - Brazil (UnB) | <span class="text-primary">2007 - 2011</span></span>
+                                    <p class="text-muted mt-2">Completed 8 semesters of Computer Science and requested a transfer to the Industrial Design program.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Skills Section -->
+                <div class="row mt-5">
+                    <div class="col-lg-10 mx-auto">
+                        
+                        <!-- NEW: Software Skills Section -->
+                        <h3 class="fw-bold mb-4 border-top pt-4 text-primary">Software Skills</h3>
+                        <div class="d-flex flex-wrap mb-5">
+                            <span class="skill-badge">Figma</span>
+                            <span class="skill-badge">Photoshop</span>
+                            <span class="skill-badge">Illustrator</span>
+                            <span class="skill-badge">Indesign</span>
+                            <span class="skill-badge">VS Code</span>
+                        </div>
+                        
+                        <!-- Existing Technical Skills Section (removed border-top as Software Skills now has it) -->
+                        <h3 class="fw-bold mb-4 text-primary">Technical Skills</h3>
+                        <div class="d-flex flex-wrap">
+                            <span class="skill-badge">HTML/CSS/JS</span>
+                            <span class="skill-badge">Bootstrap 5</span>
+                            <span class="skill-badge">Figma</span>
+                            <span class="skill-badge">Git & GitHub</span>
+                            <span class="skill-badge">Responsive Design</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Minimalist Footer -->
+    <footer class="py-4 bg-white text-center border-top" style="border-color: var(--bs-border-color) !important;">
+        <p class="mb-0 text-muted">© <script>document.write(new Date().getFullYear());</script> Rafael Fernandez. A 2 hours vibe coded portfolio.</p>
+    </footer>
+
+    <!-- Custom.js -->
+    <script src="js/custom.js"></script>
+    <!-- Bootstrap JS Bundle (required for Carousel and Navbar) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
